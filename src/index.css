@@ -174,6 +174,50 @@ body {
   transform: scale(0.9);
 }
 
+/* ========================================== */
+/* 地图页专用布局 (0.1.6 手机端黑屏修复)      */
+/* 高度来源：父级 flex 列布局的弹性增长，      */
+/* 不依赖 height:100% / 绝对定位子元素撑高。   */
+/* ========================================== */
+.map-view {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  z-index: 5;
+}
+
+/* 地图装饰背景层：铺满地图页，纯展示、不拦截点击 */
+.map-bg-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 地图顶部说明浮窗 (独立于 SVG 层，始终可见) */
+.map-hint {
+  position: absolute;
+  top: 70px;
+  left: 16px;
+  right: 16px;
+  background: rgba(11, 12, 16, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 10;
+}
+
 /* 地图底部滑出抽屉卡 */
 .map-drawer {
   position: absolute;

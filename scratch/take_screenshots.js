@@ -138,6 +138,23 @@ async function main() {
       await wait(300); // 稍微延时防止资源竞态
     }
 
+    // 5b. 手机窄屏真实视口地图验证截图 (0.1.6 黑屏修复)
+    //     注意：不带 screenshot=true，让 .app-container 以真实窗口尺寸 (100% / 100dvh)
+    //     铺满，从而真实复现手机端地图视口，验证不再黑屏。
+    console.log("\n📱 截取手机窄屏真实视口地图验证截图...");
+    const narrowMapTargets = [
+      { name: "map_mobile_390", w: 390, h: 844 },
+      { name: "map_mobile_430", w: 430, h: 932 }
+    ];
+    for (const t of narrowMapTargets) {
+      const savePath = path.join(mobileDir, `${t.name}.png`);
+      const url = "http://127.0.0.1:5173/?view=map";
+      const cmd = `${msedgePath} --headless --disable-gpu --window-size=${t.w},${t.h} --virtual-time-budget=5000 --screenshot="${savePath}" "${url}"`;
+      console.log(`- 正在截取 [${t.name}].png (${t.w}x${t.h} 真实视口)`);
+      execSync(cmd);
+      await wait(300);
+    }
+
     // 6. 开发者控制台日志自动验证截图 (dev_verification.png)
     console.log("\n🚀 开始截取开发者验证证据截图 (820x900)...");
     const verifyUrl = "http://127.0.0.1:5173/?autostart=true&fast=true";
