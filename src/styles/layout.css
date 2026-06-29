@@ -161,6 +161,18 @@
   color: var(--text-muted);
   font-size: var(--fs-meta);
 }
+.toolbar__search input {
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font: inherit;
+}
+.toolbar__search input::placeholder {
+  color: var(--text-muted);
+}
 .toolbar__btn {
   display: inline-flex;
   align-items: center;
@@ -174,6 +186,11 @@
   font-size: var(--fs-meta);
   font-family: inherit;
   cursor: pointer;
+}
+.toolbar__btn.is-active {
+  color: var(--text-primary);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 /* ---------- 特写横向轨（今晚值得去） ---------- */
@@ -523,6 +540,20 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  opacity: 0;
+  transition: opacity var(--dur) ease;
+}
+.venue-cover__img.is-loaded {
+  opacity: 1;
+}
+.venue-cover__loading {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent, var(--slot-loading), transparent),
+    var(--slot-fill);
+  background-size: 220% 100%;
+  animation: skeleton-shimmer 1.3s ease-in-out infinite;
 }
 /* 待补图占位：中性底 + 品类字形 + 角标，明确是“槽位”，不冒充正式封面 */
 .venue-cover__placeholder {
@@ -553,6 +584,168 @@
   border: 1px solid var(--slot-line);
   font-size: var(--fs-micro);
   color: var(--text-muted);
+}
+.venue-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.06), transparent 24%),
+    linear-gradient(180deg, #1A202B 0%, var(--cover-art-night) 100%);
+}
+.venue-art__sky,
+.venue-art__ridge,
+.venue-art__water,
+.venue-art__window,
+.venue-art__street,
+.venue-art__object,
+.venue-art__rain {
+  position: absolute;
+  display: block;
+}
+.venue-art__ridge {
+  left: -8%;
+  right: -8%;
+  bottom: 34%;
+  height: 34%;
+  background:
+    linear-gradient(155deg, transparent 0 43%, rgba(255,255,255,0.06) 44% 46%, transparent 47%),
+    linear-gradient(205deg, transparent 0 51%, rgba(255,255,255,0.05) 52% 54%, transparent 55%);
+  opacity: 0.9;
+}
+.venue-art__water {
+  left: -12%;
+  right: -12%;
+  bottom: 18%;
+  height: 18%;
+  border-top: 2px solid rgba(74,147,166,0.16);
+  transform: rotate(-3deg);
+}
+.venue-art__window {
+  width: 54px;
+  height: 28px;
+  border-radius: 4px;
+  background: rgba(215,165,91,0.2);
+  border: 1px solid rgba(215,165,91,0.18);
+}
+.venue-art__window--a {
+  left: 14%;
+  top: 28%;
+}
+.venue-art__window--b {
+  right: 16%;
+  top: 38%;
+  width: 38px;
+  height: 20px;
+}
+.venue-art__street {
+  left: -5%;
+  right: -5%;
+  bottom: 0;
+  height: 22%;
+  background: rgba(0,0,0,0.18);
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.venue-art__object--main {
+  right: 15%;
+  bottom: 20%;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  color: rgba(255,255,255,0.58);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.venue-art__object--minor {
+  left: 18%;
+  bottom: 22%;
+  width: 66px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.venue-art__rain {
+  width: 1px;
+  height: 38px;
+  background: var(--cover-art-rain);
+  transform: rotate(12deg);
+}
+.venue-art__rain--a {
+  left: 28%;
+  top: 18%;
+}
+.venue-art__rain--b {
+  right: 32%;
+  top: 12%;
+  height: 52px;
+}
+.venue-art--quiet-bar .venue-art__window {
+  background: rgba(215,165,91,0.25);
+  border-color: rgba(215,165,91,0.22);
+}
+.venue-art--board-game {
+  background:
+    linear-gradient(28deg, rgba(185,145,110,0.22), transparent 42%),
+    linear-gradient(180deg, #1B1E22 0%, #111418 100%);
+}
+.venue-art--board-game .venue-art__water {
+  border-top-color: rgba(185,145,110,0.2);
+}
+.venue-art--board-game .venue-art__object--main {
+  color: var(--cover-art-paper);
+  transform: rotate(-8deg);
+}
+.venue-art--board-game .venue-art__object--minor {
+  border-radius: 5px;
+  transform: rotate(7deg);
+  background: rgba(185,145,110,0.14);
+}
+.venue-art--ktv {
+  background:
+    linear-gradient(90deg, rgba(110,35,56,0.26), transparent 30%, rgba(74,147,166,0.13)),
+    linear-gradient(180deg, #1B1722 0%, #11141B 100%);
+}
+.venue-art--ktv .venue-art__ridge {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 22px);
+  bottom: 26%;
+  height: 46%;
+}
+.venue-art--ktv .venue-art__object--main {
+  color: rgba(255,255,255,0.66);
+  background: rgba(110,35,56,0.26);
+}
+.venue-art--tea-house {
+  background:
+    radial-gradient(circle at 20% 18%, rgba(74,147,166,0.14), transparent 26%),
+    linear-gradient(180deg, #162029 0%, #10151C 100%);
+}
+.venue-art--tea-house .venue-art__water {
+  border-top-color: rgba(74,147,166,0.28);
+  box-shadow: 0 8px 0 rgba(74,147,166,0.08);
+}
+.venue-art--tea-house .venue-art__object--main {
+  color: var(--cover-art-tea);
+}
+.venue-art--night-food {
+  background:
+    radial-gradient(circle at 18% 34%, rgba(194,118,71,0.18), transparent 22%),
+    linear-gradient(180deg, #211A18 0%, #111418 100%);
+}
+.venue-art--night-food .venue-art__window {
+  background: rgba(194,118,71,0.26);
+  border-color: rgba(194,118,71,0.2);
+}
+.venue-art--night-food .venue-art__object--main {
+  color: var(--cover-art-food);
+}
+.venue-cover--failed .venue-art,
+.venue-cover--failed .venue-cover__placeholder {
+  filter: saturate(0.55);
 }
 .venue-cover__scrim {
   position: absolute;

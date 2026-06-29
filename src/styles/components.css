@@ -235,10 +235,51 @@
 }
 
 .state-block__hint {
+  width: min(100%, 300px);
   font-size: var(--fs-meta);
   color: var(--text-muted);
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
+.empty-art {
+  position: relative;
+  width: 112px;
+  height: 74px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.empty-art__ridge,
+.empty-art__line,
+.empty-art__glyph {
+  position: absolute;
+  display: block;
+}
+.empty-art__ridge {
+  left: -8px;
+  right: -8px;
+  bottom: 18px;
+  height: 26px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  transform: rotate(-5deg);
+}
+.empty-art__line {
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+}
+.empty-art__line--a { top: 18px; }
+.empty-art__line--b { top: 28px; width: 44px; }
+.empty-art__glyph {
+  right: 16px;
+  bottom: 14px;
+  color: var(--text-secondary);
+}
+.empty-art--message .empty-art__glyph { color: var(--info); }
+.empty-art--favorite .empty-art__glyph { color: var(--warning); }
+.empty-art--schedule .empty-art__glyph { color: var(--success); }
 
 /* 内嵌空状态（列表内） */
 .empty-inline {

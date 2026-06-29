@@ -1,15 +1,6 @@
 import React, { useState } from "react";
 import Icon from "../Icon";
-
-// 品类 → 字形（category glyph 资源槽位的当前占位映射）。
-export const VENUE_GLYPH = {
-  清吧: "message",
-  桌游空间: "compass",
-  密室: "compass",
-  KTV: "message",
-  特色茶馆: "shield",
-  宵夜排档: "location",
-};
+import { getVenueTheme, VENUE_GLYPH } from "./venueVisuals";
 
 /**
  * 门店封面资源槽位（venue cover slot）。
@@ -23,36 +14,74 @@ export default function VenueCover({
   store,
   variant,
   scrim = false,
-  chip = "封面待补充",
+  chip,
   overlay = null,
 }) {
   const [broken, setBroken] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const hasImage = store?.coverImage && !broken;
+  const theme = getVenueTheme(store);
   const glyph = VENUE_GLYPH[store?.venueType] || "location";
+  const computedChip = chip === undefined
+    ? hasImage
+      ? null
+      : theme
+        ? "临时氛围图"
+        : broken
+          ? "封面载入失败"
+          : "封面待补充"
+    : chip;
 
   const cls = ["venue-cover"];
   if (variant === "wide") cls.push("venue-cover--wide");
   if (variant === "fill") cls.push("venue-cover--fill");
+  if (theme) cls.push(`venue-cover--${theme}`);
+  if (broken) cls.push("venue-cover--failed");
 
   return (
     <div className={cls.join(" ")} aria-label={`${store?.venueType || "门店"}封面`}>
       {hasImage ? (
-        <img
-          className="venue-cover__img"
-          src={store.coverImage}
-          alt={store.name || "门店封面"}
-          onError={() => setBroken(true)}
-        />
+        <>
+          {!loaded && <div className="venue-cover__loading" />}
+          <img
+            className={`venue-cover__img ${loaded ? "is-loaded" : ""}`}
+            src={store.coverImage}
+            alt={store.name || "门店封面"}
+            onLoad={() => setLoaded(true)}
+            onError={() => setBroken(true)}
+          />
+        </>
+      ) : theme ? (
+        <VenueArtwork theme={theme} glyph={glyph} />
       ) : (
         <>
           <div className="venue-cover__placeholder">
             <Icon name={glyph} size={30} strokeWidth={1.6} />
           </div>
-          {chip && <span className="venue-cover__chip">{chip}</span>}
         </>
       )}
+      {computedChip && <span className="venue-cover__chip">{computedChip}</span>}
       {scrim && <div className="venue-cover__scrim" />}
       {overlay && <div className="venue-cover__overlay">{overlay}</div>}
+    </div>
+  );
+}
+
+function VenueArtwork({ theme, glyph }) {
+  return (
+    <div className={`venue-art venue-art--${theme}`} aria-hidden="true">
+      <span className="venue-art__sky" />
+      <span className="venue-art__ridge" />
+      <span className="venue-art__water" />
+      <span className="venue-art__window venue-art__window--a" />
+      <span className="venue-art__window venue-art__window--b" />
+      <span className="venue-art__street" />
+      <span className="venue-art__object venue-art__object--main">
+        <Icon name={glyph} size={34} strokeWidth={1.45} />
+      </span>
+      <span className="venue-art__object venue-art__object--minor" />
+      <span className="venue-art__rain venue-art__rain--a" />
+      <span className="venue-art__rain venue-art__rain--b" />
     </div>
   );
 }

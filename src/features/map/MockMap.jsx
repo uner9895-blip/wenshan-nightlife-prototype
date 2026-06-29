@@ -3,6 +3,7 @@ import Icon from "../../components/Icon";
 import Badge from "../../components/Badge";
 import VenueCover from "../../components/media/VenueCover";
 import CityMapBase from "./CityMapBase";
+import { getQueryParam } from "../../data/testFixtures";
 
 /**
  * 模拟地图模块（不接真实 SDK）。
@@ -13,7 +14,7 @@ import CityMapBase from "./CityMapBase";
  * - 暴露 points / onEnter 接口，未来替换真实地图 SDK 时上层不改。
  */
 export default function MockMap({ points, onEnter }) {
-  const [activeId, setActiveId] = useState(null);
+  const [activeId, setActiveId] = useState(() => getQueryParam("storeId"));
   const active = points.find((p) => p.id === activeId) || null;
 
   return (
@@ -84,6 +85,7 @@ export default function MockMap({ points, onEnter }) {
             </p>
             <button
               type="button"
+              data-testid="map-enter-store"
               className="btn btn--primary"
               style={{ width: "auto", alignSelf: "flex-start", marginTop: 4 }}
               onClick={() => onEnter(active.store.id)}

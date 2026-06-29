@@ -4,10 +4,12 @@ import { useRouter } from "../../app/router/RouterProvider";
 import Icon from "../../components/Icon";
 import Badge from "../../components/Badge";
 import Modal from "../../components/Modal";
+import FilterRow from "../../components/FilterRow";
 import LoadingState from "../../components/LoadingState";
 import ErrorState from "../../components/ErrorState";
 import EmptyState from "../../components/EmptyState";
-import VenueCover, { VENUE_GLYPH } from "../../components/media/VenueCover";
+import VenueCover from "../../components/media/VenueCover";
+import { VENUE_GLYPH } from "../../components/media/venueVisuals";
 
 // 今晚方向：以“去做什么/什么氛围”为入口，而非数据库筛选 chip。
 const DIRECTIONS = [
@@ -17,6 +19,7 @@ const DIRECTIONS = [
   { key: "桌游空间", label: "桌游推理", hint: "桌游 · 解谜" },
   { key: "宵夜排档", label: "深夜宵夜", hint: "排档 · 烟火" },
 ];
+const CATEGORY_FILTERS = ["全部", ...DIRECTIONS.map((d) => d.key)];
 
 const cleanName = (n) => n.replace(/\s*\(演示门店\)\s*/, "");
 
@@ -24,6 +27,8 @@ export default function DiscoveryView() {
   const { stores, gatherings, loading, error, reload } = useData();
   const { navigate } = useRouter();
   const [direction, setDirection] = useState(null);
+  const [query, setQuery] = useState("");
+  const [showFilters, setShowFilters] = useState(false);
   const [trustOpen, setTrustOpen] = useState(false);
 
   const recruitingByStore = useMemo(() => {
@@ -38,7 +43,29 @@ export default function DiscoveryView() {
   const quietPlaces = stores.filter((s) => s.venueType === "清吧" || s.venueType === "特色茶馆").slice(0, 4);
   const activeplaces = stores.filter((s) => recruitingByStore[s.id]).slice(0, 4);
   const joinable = gatherings.filter((g) => g.status === "recruiting").slice(0, 4);
-  const directionStores = direction ? stores.filter((s) => s.venueType === direction) : [];
+  const normalizedQuery = query.trim().toLowerCase();
+  const storeMatches = (store) => {
+    if (direction && store.venueType !== direction) return false;
+    if (!normalizedQuery) return true;
+    return [store.name, store.venueType, store.address, ...(store.tags || [])]
+      .join(" ")
+      .toLowerCase()
+      .includes(normalizedQuery);
+  };
+  const gatheringMatches = (gathering) => {
+    if (direction) {
+      const store = stores.find((s) => s.id === gathering.storeId);
+      if (store?.venueType !== direction) return false;
+    }
+    if (!normalizedQuery) return true;
+    return [gathering.title, gathering.activityType, gathering.storeName, gathering.dateTime, gathering.description]
+      .join(" ")
+      .toLowerCase()
+      .includes(normalizedQuery);
+  };
+  const filteredStores = stores.filter(storeMatches);
+  const filteredGatherings = gatherings.filter((g) => g.status === "recruiting" && gatheringMatches(g));
+  const focusedMode = Boolean(direction || normalizedQuery);
 
   const goStore = (id) => navigate("store-detail", { storeId: id });
   const goGathering = (id) => navigate("gathering-detail", { gatheringId: id });
@@ -65,6 +92,7 @@ export default function DiscoveryView() {
           <button
             key={d.key}
             type="button"
+            data-testid={`direction-${d.key}`}
             className={`direction-card ${direction === d.key ? "is-active" : ""}`}
             onClick={() => setDirection(direction === d.key ? null : d.key)}
           >
@@ -79,36 +107,83 @@ export default function DiscoveryView() {
 
       {/* 工具层：搜索与筛选下沉 */}
       <div className="toolbar">
-        <div className="toolbar__search">
+        <label className="toolbar__search">
           <Icon name="search" size={13} strokeWidth={2.4} />
-          搜索门店 / 局
-        </div>
-        <button type="button" className="toolbar__btn">
+          <input
+            data-testid="discovery-search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="搜索门店 / 局"
+            aria-label="搜索门店或组局"
+          />
+        </label>
+        <button
+          type="button"
+          className={`toolbar__btn ${showFilters ? "is-active" : ""}`}
+          onClick={() => setShowFilters((v) => !v)}
+          aria-pressed={showFilters}
+        >
           <Icon name="filter" size={13} />
           筛选
         </button>
       </div>
+      {showFilters && (
+        <FilterRow
+          options={CATEGORY_FILTERS}
+          value={direction || "全部"}
+          onChange={(value) => setDirection(value === "全部" ? null : value)}
+        />
+      )}
 
       {loading ? (
         <LoadingState rows={4} />
       ) : error ? (
         <ErrorState onAction={reload} />
-      ) : direction ? (
+      ) : focusedMode ? (
         /* 选中方向：单一过滤列表 */
         <div className="section">
           <div className="section__head">
             <span className="section__title">
-              {DIRECTIONS.find((d) => d.key === direction)?.label}
-              <span className="section__lead">{directionStores.length} 处</span>
+              {direction ? DIRECTIONS.find((d) => d.key === direction)?.label : "搜索结果"}
+              <span className="section__lead">{filteredStores.length} 处 · {filteredGatherings.length} 场</span>
             </span>
-            <button type="button" className="section__more" onClick={() => setDirection(null)}>
+            <button type="button" data-testid="clear-discovery-filter" className="section__more" onClick={() => { setDirection(null); setQuery(""); }}>
               返回今晚推荐
             </button>
           </div>
-          {directionStores.length === 0 ? (
-            <EmptyState inline title="这个方向暂时没有门店" />
+          {filteredStores.length === 0 && filteredGatherings.length === 0 ? (
+            <EmptyState inline title="暂时没有匹配结果" hint="换个关键词或放宽筛选方向。" />
           ) : (
-            <PlaceList places={directionStores} recruiting={recruitingByStore} onPick={goStore} />
+            <>
+              {filteredStores.length > 0 && (
+                <PlaceList places={filteredStores} recruiting={recruitingByStore} onPick={goStore} />
+              )}
+              {filteredGatherings.length > 0 && (
+                <div className="agenda-list" style={{ marginTop: "var(--space-4)" }}>
+                  {filteredGatherings.map((g) => (
+                    <div key={g.id} className="agenda-item" onClick={() => goGathering(g.id)}>
+                      <div className="agenda-date">
+                        <span className="agenda-date__day">{g.activityType}</span>
+                      </div>
+                      <div className="agenda-body">
+                        <div className="agenda-body__what">{g.title}</div>
+                        <div className="agenda-body__where">
+                          <Icon name="location" size={11} />
+                          {cleanName(g.storeName)}
+                        </div>
+                        <div className="agenda-body__foot">
+                          <span className="agenda-body__where" style={{ marginBottom: 0 }}>
+                            <Icon name="clock" size={11} />
+                            {g.dateTime}
+                          </span>
+                          <Spots current={g.currentMembersCount} max={g.maxMembers} />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </>
           )}
         </div>
       ) : (

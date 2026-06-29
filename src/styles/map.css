@@ -36,7 +36,7 @@
   align-items: center;
   gap: 6px;
   padding: 8px 12px;
-  background: var(--bg-surface);
+  background: var(--map-label-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   font-size: var(--fs-meta);
@@ -67,7 +67,7 @@
   max-width: 104px;
   padding: 3px 8px;
   border-radius: var(--radius-sm);
-  background: var(--bg-surface);
+  background: var(--map-label-bg);
   border: 1px solid var(--border);
   font-size: 10px;
   font-weight: 600;
@@ -127,7 +127,7 @@
   gap: 4px;
   padding: 8px 10px;
   border-radius: var(--radius);
-  background: rgba(16, 20, 27, 0.82);
+  background: var(--map-label-bg);
   border: 1px solid var(--border);
   font-size: var(--fs-micro);
   color: var(--text-secondary);

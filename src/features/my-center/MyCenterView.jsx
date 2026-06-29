@@ -92,7 +92,7 @@ export default function MyCenterView() {
         <Section title="我发起的局">
           <div className="place-list">
             {myGatherings.map((g) => (
-              <div key={g.id} className="place-row" onClick={() => navigate("gathering-detail", { gatheringId: g.id })}>
+                <div key={g.id} className="place-row" data-testid={`my-gathering-${g.id}`} onClick={() => navigate("gathering-detail", { gatheringId: g.id })}>
                 <span className="place-row__glyph">
                   <Icon name="users" size={18} />
                 </span>
@@ -119,7 +119,7 @@ export default function MyCenterView() {
         ) : (
           <div className="place-list">
             {favStores.map((s) => (
-              <div key={s.id} className="place-row" onClick={() => navigate("store-detail", { storeId: s.id })}>
+              <div key={s.id} className="place-row" data-testid={`favorite-store-${s.id}`} onClick={() => navigate("store-detail", { storeId: s.id })}>
                 <span className="place-row__glyph">
                   <Icon name="star" size={18} fill="currentColor" style={{ color: "var(--warning)" }} />
                 </span>

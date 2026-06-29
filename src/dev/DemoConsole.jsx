@@ -48,8 +48,13 @@ export default function DemoConsole() {
     const isFast = new URLSearchParams(window.location.search).get("fast") === "true";
     const delay = (ms) => new Promise((r) => setTimeout(r, isFast ? 50 : ms));
 
-    const nativeSet = (el, value, isTextarea = false) => {
-      const proto = isTextarea ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+    const nativeSet = (el, value) => {
+      const proto =
+        el.tagName === "TEXTAREA"
+          ? window.HTMLTextAreaElement.prototype
+          : el.tagName === "SELECT"
+            ? window.HTMLSelectElement.prototype
+            : window.HTMLInputElement.prototype;
       const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
       setter.call(el, value);
       el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -80,61 +85,101 @@ export default function DemoConsole() {
       throw new Error(`等待消息渲染超时：「${text}」`);
     };
 
+    const assertText = (text, label) => {
+      if (!document.body.textContent.includes(text)) {
+        throw new Error(`${label}未出现：「${text}」`);
+      }
+    };
+
     try {
       navigate("discovery");
-      addLog("步骤 1/12: 进入发现首页");
+      addLog("步骤 1/20: 进入发现首页");
       await delay(600);
 
-      (await waitFor("[data-testid='store-card-0']", "门店卡片")).click();
-      addLog("步骤 2/12: 点击门店进入详情");
+      const search = await waitFor("[data-testid='discovery-search']", "发现搜索框");
+      nativeSet(search, "茶馆");
+      await delay(500);
+      assertText("清风阁", "发现搜索结果");
+      addLog("步骤 2/20: 搜索门店真实生效");
+
+      nativeSet(search, "");
+      await delay(300);
+      (await waitFor("[data-testid='direction-KTV']", "发现分类筛选")).click();
+      await delay(500);
+      assertText("声浪", "发现分类筛选结果");
+      addLog("步骤 3/20: 分类筛选真实生效");
+
+      (await waitFor("[data-testid='clear-discovery-filter']", "清除发现筛选")).click();
+      await delay(300);
+
+      navigate("map");
+      addLog("步骤 4/20: 进入地图页");
       await delay(600);
+
+      (await waitFor("[data-testid='map-pin-store_001']", "地图点位")).click();
+      addLog("步骤 5/20: 点击地图点位");
+      await delay(500);
+
+      (await waitFor("[data-testid='map-enter-store']", "地图进入门店按钮")).click();
+      addLog("步骤 6/20: 从地图进入门店详情");
+      await delay(600);
+
+      (await waitFor("[data-testid='favorite-toggle']", "收藏按钮")).click();
+      addLog("步骤 7/20: 收藏门店");
+      await delay(300);
+
+      navigate("my");
+      await waitFor("[data-testid='favorite-store-store_001']", "我的收藏同步");
+      addLog("步骤 8/20: 我的收藏同步");
+      (await waitFor("[data-testid='favorite-store-store_001']", "收藏门店入口")).click();
+      await delay(500);
 
       (await waitFor("[data-testid='gathering-card-0']", "组局卡片")).click();
-      addLog("步骤 3/12: 点击组局进入详情");
+      addLog("步骤 9/20: 门店进入组局详情");
       await delay(600);
 
       (await waitFor("[data-testid='apply-btn']", "申请加入按钮")).click();
-      addLog("步骤 4/12: 点击申请加入弹窗");
+      addLog("步骤 10/20: 点击申请加入弹窗");
       await delay(600);
 
       const reason = await waitFor("[data-testid='apply-reason']", "申请理由");
-      nativeSet(reason, "我喜欢民谣，也认可不劝酒、预算透明和公共区域见面的约定。", true);
+      nativeSet(reason, "我喜欢民谣，也认可不劝酒、预算透明和公共区域见面的约定。");
       await delay(400);
 
       (await waitFor("[data-testid='submit-apply-btn']", "提交申请")).click();
-      addLog("步骤 5/12: 提交加入申请");
+      addLog("步骤 11/20: 提交加入申请");
 
       await waitFor("[data-testid='application-pending']", "pending 状态");
-      addLog("步骤 6/12: 验证申请 pending");
+      addLog("步骤 12/20: 验证申请 pending");
       await delay(600);
 
       (await waitFor("[data-testid='demo-approve-btn']", "模拟同意按钮")).click();
-      addLog("步骤 7/12: 模拟局主同意");
+      addLog("步骤 13/20: 模拟局主同意");
 
       await waitFor("[data-testid='application-approved']", "approved 状态");
-      addLog("步骤 8/12: 验证申请 approved");
+      addLog("步骤 14/20: 验证申请 approved");
       await delay(600);
 
       (await waitFor("[data-testid='nav-messages']", "消息 Tab")).click();
-      addLog("步骤 9/12: 切换至消息列表");
+      addLog("步骤 15/20: 切换至消息列表");
       await delay(600);
 
       (await waitFor("[data-testid='chat-item-gath_001']", "会话入口")).click();
-      addLog("步骤 10/12: 进入协调会话");
+      addLog("步骤 16/20: 进入协调会话");
       await delay(600);
 
       const input = await waitFor("[data-testid='chat-input']", "聊天输入框");
       nativeSet(input, "我已到达门店公共区域，在右手边卡座。");
       await delay(300);
       (await waitFor("[data-testid='chat-send-btn']", "发送按钮")).click();
-      addLog("步骤 11/12: 发送协调文本");
+      addLog("步骤 17/20: 发送协调文本");
 
       await waitForMessage("我已到达门店公共区域，在右手边卡座。");
       addLog("验证: 消息已渲染");
       await delay(600);
 
       (await waitFor("[data-testid='chat-safety-btn']", "安全操作")).click();
-      addLog("步骤 12/12: 拉黑并退出");
+      addLog("步骤 18/20: 打开安全操作");
       await delay(400);
       (await waitFor("[data-testid='confirm-leave-btn']", "确认拉黑退出")).click();
       await delay(800);
@@ -151,7 +196,26 @@ export default function DemoConsole() {
       }
       if (!gone) throw new Error("拉黑后会话入口未移除");
 
-      addLog("自动化链路验证通过：12/12");
+      switchTab("invitation");
+      await delay(500);
+      (await waitFor("[data-testid='create-entry']", "发起组局入口")).click();
+      await delay(500);
+      nativeSet(await waitFor("[data-testid='create-store-select']", "发起组局门店"), "store_004");
+      nativeSet(await waitFor("[data-testid='create-title']", "发起组局标题"), "0.2 验证茶馆同行局");
+      nativeSet(await waitFor("[data-testid='create-description']", "发起组局描述"), "公共茶区集合，预算透明，饮酒不作为活动内容。");
+      (await waitFor("[data-testid='create-agree']", "发起组局安全承诺")).click();
+      await delay(200);
+      (await waitFor("[data-testid='create-submit']", "提交发起组局")).click();
+      await delay(700);
+      assertText("0.2 验证茶馆同行局", "邀约列表新组局");
+      addLog("步骤 19/20: 发起组局并同步到邀约列表");
+
+      switchTab("my");
+      await delay(500);
+      assertText("0.2 验证茶馆同行局", "我的发起组局");
+      addLog("步骤 20/20: 我的发起组局同步");
+
+      addLog("自动化链路验证通过：20/20");
       setStatus("passed");
     } catch (err) {
       addLog(`验证失败: ${err.message}`);

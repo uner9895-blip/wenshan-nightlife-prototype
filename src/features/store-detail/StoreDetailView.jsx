@@ -45,6 +45,7 @@ export default function StoreDetailView() {
         action={
           <button
             type="button"
+            data-testid="favorite-toggle"
             className="icon-btn"
             style={{ color: fav ? "var(--warning)" : "var(--text-secondary)" }}
             onClick={() => toggleFavorite(store.id)}

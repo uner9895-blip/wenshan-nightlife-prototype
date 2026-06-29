@@ -87,13 +87,22 @@
   /* 资源槽位占位底（中性，非假渐变封面） */
   --slot-fill: #1A1E26;
   --slot-line: rgba(255, 255, 255, 0.06);
+  --slot-loading: rgba(255, 255, 255, 0.04);
   /* 封面/资源槽位标准比例 */
   --cover-ratio: 3 / 2;
   --cover-ratio-wide: 16 / 9;
+  --cover-art-night: #111722;
+  --cover-art-window: #D7A55B;
+  --cover-art-rain: rgba(162, 178, 197, 0.22);
+  --cover-art-paper: #B9916E;
+  --cover-art-curtain: #6E2338;
+  --cover-art-tea: #4A93A6;
+  --cover-art-food: #C27647;
   /* 地图地基色（克制街区/水系，非赛博网格） */
   --map-ground: #10141B;
   --map-block: #171C25;
   --map-road: rgba(255, 255, 255, 0.05);
   --map-water: rgba(74, 147, 166, 0.16);
   --map-ridge: rgba(255, 255, 255, 0.05);
+  --map-label-bg: rgba(16, 20, 27, 0.86);
 }

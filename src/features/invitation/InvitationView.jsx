@@ -29,7 +29,7 @@ export default function InvitationView() {
   return (
     <div>
       {/* 发起入口：友好邀请，而非“新增记录” */}
-      <div className="create-entry" onClick={() => navigate("create-gathering", { storeId: null })}>
+      <div className="create-entry" data-testid="create-entry" onClick={() => navigate("create-gathering", { storeId: null })}>
         <span className="create-entry__glyph">
           <Icon name="plus" size={18} strokeWidth={2.4} />
         </span>

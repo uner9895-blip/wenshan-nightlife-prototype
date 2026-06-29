@@ -47,7 +47,7 @@ export default function CreateGatheringView() {
       <form onSubmit={submit} style={{ padding: "var(--space-4)", display: "flex", flexDirection: "column", gap: "var(--space-4)" }}>
         <div>
           <label className="field-label">选择聚会门店：</label>
-          <select required className="field-select" value={storeId} onChange={(e) => setStoreId(e.target.value)}>
+          <select required data-testid="create-store-select" className="field-select" value={storeId} onChange={(e) => setStoreId(e.target.value)}>
             <option value="" disabled>
               — 请选择门店 —
             </option>
@@ -61,7 +61,7 @@ export default function CreateGatheringView() {
 
         <div>
           <label className="field-label">活动主题：</label>
-          <input required type="text" className="field-input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="例如：看球小酌聊天桌游局" />
+          <input required data-testid="create-title" type="text" className="field-input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="例如：看球小酌聊天桌游局" />
         </div>
 
         <div style={{ display: "flex", gap: 12 }}>
@@ -92,7 +92,7 @@ export default function CreateGatheringView() {
 
         <div>
           <label className="field-label">组局描述：</label>
-          <textarea required rows="3" className="field-textarea" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="请简单说明聚会活动计划…" />
+          <textarea required data-testid="create-description" rows="3" className="field-textarea" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="请简单说明聚会活动计划…" />
         </div>
 
         <label
@@ -107,7 +107,7 @@ export default function CreateGatheringView() {
             cursor: "pointer",
           }}
         >
-          <input required type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} style={{ marginTop: 3, width: 16, height: 16 }} />
+          <input required data-testid="create-agree" type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} style={{ marginTop: 3, width: 16, height: 16 }} />
           <span style={{ fontSize: "var(--fs-meta)", color: "var(--text-secondary)", lineHeight: 1.4 }}>
             我承诺发起的是小酌聊天、饮酒可选的社交活动，并践行
             <strong style={{ color: "var(--success)" }}>不劝酒、不灌酒、预算透明、公共区域见面与酒后不驾车</strong>
@@ -115,7 +115,7 @@ export default function CreateGatheringView() {
           </span>
         </label>
 
-        <button type="submit" className="btn btn--primary" disabled={!agreed} style={{ marginTop: 4 }}>
+        <button type="submit" data-testid="create-submit" className="btn btn--primary" disabled={!agreed} style={{ marginTop: 4 }}>
           <Icon name="check" size={15} strokeWidth={2.6} />
           确认发起并发布
         </button>

@@ -13,6 +13,9 @@ const PIN_COORDS = [
   { x: 45, y: 52 },
   { x: 30, y: 72 },
   { x: 80, y: 64 },
+  { x: 58, y: 40 },
+  { x: 18, y: 58 },
+  { x: 74, y: 78 },
 ];
 
 export default function MapView() {
