@@ -13,6 +13,7 @@
   height: 100%;
   overflow: hidden;
   background: var(--map-ground);
+  transition: background var(--dur-theme) var(--ease);
 }
 
 /* 城市地基层（街区/道路/水系/山线，SVG 承载，克制、非赛博网格、不拦截点击） */
@@ -41,6 +42,7 @@
   border-radius: var(--radius);
   font-size: var(--fs-meta);
   color: var(--text-secondary);
+  backdrop-filter: var(--surface-blur);
 }
 
 /* 点位：三层级（普通 / 有活动 / 选中） */
@@ -79,7 +81,7 @@
 }
 /* 普通门店：标签静默，仅选中/有活动时显著 */
 .mock-map__pin--plain .mock-map__pin-label {
-  background: rgba(22, 25, 31, 0.7);
+  background: color-mix(in srgb, var(--map-label-bg) 78%, transparent);
   color: var(--text-secondary);
 }
 
@@ -95,25 +97,25 @@
 }
 /* 有活动门店：暖色点 + 外环 */
 .mock-map__pin--activity .mock-map__pin-dot {
-  background: var(--warning);
+  background: var(--accent);
 }
 .mock-map__pin--activity .mock-map__pin-dot::after {
   content: "";
   position: absolute;
   inset: -5px;
   border-radius: 50%;
-  border: 1.5px solid rgba(224, 162, 60, 0.4);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 44%, transparent);
 }
 /* 选中门店：放大、主色 */
 .mock-map__pin.is-active .mock-map__pin-label {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--text-inverse);
 }
 .mock-map__pin.is-active .mock-map__pin-dot {
   background: var(--accent);
   transform: scale(1.35);
-  border-color: var(--bg-surface);
+  border-color: var(--map-ground);
 }
 
 /* 地图图例 */
@@ -131,6 +133,7 @@
   border: 1px solid var(--border);
   font-size: var(--fs-micro);
   color: var(--text-secondary);
+  backdrop-filter: var(--surface-blur);
 }
 .mock-map__legend-row { display: flex; align-items: center; gap: 6px; }
 .mock-map__legend-dot {

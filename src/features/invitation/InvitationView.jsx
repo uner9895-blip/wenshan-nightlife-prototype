@@ -7,6 +7,7 @@ import FilterRow from "../../components/FilterRow";
 import LoadingState from "../../components/LoadingState";
 import ErrorState from "../../components/ErrorState";
 import EmptyState from "../../components/EmptyState";
+import { useAppearance } from "../../state/AppearanceContext";
 
 const TYPES = ["全部", "小酌聊天", "K歌局", "看球局", "桌游局", "驻唱局"];
 const cleanName = (n) => n.replace(/\s*\(演示门店\)\s*/, "");
@@ -19,7 +20,9 @@ function splitDate(dt) {
 export default function InvitationView() {
   const { gatherings, loading, error, reload } = useData();
   const { navigate } = useRouter();
+  const { theme } = useAppearance();
   const [type, setType] = useState("全部");
+  const isDay = theme === "day";
 
   const filtered = useMemo(
     () => gatherings.filter((g) => g.status === "recruiting" && (type === "全部" || g.activityType === type)),
@@ -35,7 +38,7 @@ export default function InvitationView() {
         </span>
         <div className="create-entry__text">
           <div className="create-entry__title">想约一场？</div>
-          <div className="create-entry__hint">选个门店，发起今晚的小聚</div>
+          <div className="create-entry__hint">选个门店，发起{isDay ? "今天" : "今晚"}的小聚</div>
         </div>
         <Icon name="arrowRight" size={16} style={{ color: "var(--text-muted)" }} />
       </div>

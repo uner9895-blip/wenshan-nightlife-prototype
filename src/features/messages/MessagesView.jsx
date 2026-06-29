@@ -167,7 +167,7 @@ export default function MessagesView() {
                     borderRadius: "var(--radius)",
                     padding: "10px 12px",
                     fontSize: "var(--fs-body)",
-                    color: isMe ? "#fff" : "var(--text-primary)",
+                    color: isMe ? "var(--text-inverse)" : "var(--text-primary)",
                     wordBreak: "break-word",
                     lineHeight: 1.4,
                   }}

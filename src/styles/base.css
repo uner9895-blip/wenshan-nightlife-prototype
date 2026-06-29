@@ -15,12 +15,15 @@ body {
   padding: 0;
   width: 100%;
   min-height: 100vh;
-  background-color: #060709;
+  background: var(--app-bg);
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: var(--fs-body);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  transition:
+    background var(--dur-theme) var(--ease),
+    color var(--dur-theme) var(--ease);
 }
 
 #root {
@@ -37,6 +40,11 @@ body {
   width: 100%;
   display: flex;
   flex-direction: column;
+  background: var(--app-bg);
+  transition:
+    background var(--dur-theme) var(--ease),
+    border-color var(--dur-theme) var(--ease),
+    box-shadow var(--dur-theme) var(--ease);
 }
 
 @media (min-width: 600px) {
@@ -72,7 +80,7 @@ body {
 
 /* 截图模式：固定 430x932，去掉桌面边框 */
 body.screenshot-body {
-  background: #000;
+  background: var(--bg-base);
 }
 
 .app-frame.screenshot-mode {
@@ -82,4 +90,15 @@ body.screenshot-body {
   border-radius: 0;
   border: none;
   box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
 }

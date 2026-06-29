@@ -7,6 +7,7 @@ import Icon from "../../components/Icon";
 import { ApplicationStatusBadge } from "../../components/Badge";
 import Modal from "../../components/Modal";
 import EmptyState from "../../components/EmptyState";
+import { useAppearance } from "../../state/AppearanceContext";
 
 const cleanName = (n) => n.replace(/\s*\(演示门店\)\s*/, "");
 
@@ -15,6 +16,7 @@ export default function MyCenterView() {
   const { applications, favorites, blockedChatIds } = useSocial();
   const { currentUserId } = useSession();
   const { navigate } = useRouter();
+  const { preference, effectivePreference, isUrlOverride, setPreference } = useAppearance();
   const [sosOpen, setSosOpen] = useState(false);
 
   const myApps = applications.filter((a) => a.applicantId === currentUserId);
@@ -24,6 +26,7 @@ export default function MyCenterView() {
 
   const statusTestId = (status) =>
     status === "pending" ? "application-pending" : status === "approved" ? "application-approved" : undefined;
+  const displayedPreference = isUrlOverride ? effectivePreference : preference;
 
   return (
     <div>
@@ -135,6 +138,28 @@ export default function MyCenterView() {
             ))}
           </div>
         )}
+      </Section>
+
+      <Section title="外观" lead={effectivePreference === "auto" ? "跟随时间" : effectivePreference === "day" ? "晨山初醒" : "月下夜航"}>
+        <div className="segmented-control" aria-label="外观主题选择">
+          {[
+            { value: "auto", label: "跟随时间" },
+            { value: "day", label: "晨山初醒" },
+            { value: "night", label: "月下夜航" },
+          ].map((item) => (
+            <button
+              key={item.value}
+              type="button"
+              className={`segment-button ${displayedPreference === item.value ? "is-active" : ""}`}
+              onClick={() => setPreference(item.value)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+        <p className="theme-note">
+          自动模式在 06:00-18:29 使用晨山初醒，18:30-05:59 使用月下夜航。URL 测试参数只覆盖当前访问，不改本地偏好。
+        </p>
       </Section>
 
       {/* 安全与控制：可操作入口 */}

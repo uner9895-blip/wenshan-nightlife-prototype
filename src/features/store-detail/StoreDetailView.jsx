@@ -62,6 +62,7 @@ export default function StoreDetailView() {
           store={store}
           variant="wide"
           scrim
+          chip={null}
           overlay={
             <>
               <div style={{ position: "absolute", left: "var(--space-4)", top: "var(--space-3)", zIndex: 4, display: "flex", gap: 6 }}>

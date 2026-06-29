@@ -791,3 +791,315 @@
   background: var(--border-strong);
   margin: 8px auto 0;
 }
+
+/* ==========================================================================
+   晨山初醒 / 月下夜航视觉母板覆盖
+   ========================================================================== */
+
+.discover-hero {
+  min-height: 324px;
+  padding: calc(var(--space-6) + var(--safe-top)) var(--space-4) 72px;
+  background: var(--hero-sky);
+  border-bottom: 1px solid var(--border);
+}
+
+.discover-hero > .scene-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 1;
+}
+
+.discover-hero > .scene-backdrop .scene-backdrop__mountains {
+  height: 64%;
+}
+
+.discover-hero > .scene-backdrop .scene-backdrop__lights {
+  bottom: 23%;
+}
+
+.discover-hero__motif {
+  z-index: 1;
+  opacity: 0.22;
+}
+
+.discover-hero__content,
+.discover-hero__trust {
+  position: relative;
+  z-index: 2;
+}
+
+.discover-hero__content {
+  padding-top: 56px;
+}
+
+.discover-hero__eyebrow {
+  color: var(--text-secondary);
+  letter-spacing: 1.8px;
+}
+
+.discover-hero__title {
+  max-width: 270px;
+  font-size: 31px;
+  color: var(--accent-strong);
+  text-shadow: 0 1px 18px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+:root[data-theme="night"] .discover-hero__title {
+  color: var(--accent-strong);
+}
+
+.discover-hero__subtitle {
+  max-width: 260px;
+  color: var(--text-secondary);
+  letter-spacing: 0.4px;
+}
+
+.discover-hero__trust {
+  margin-top: var(--space-5);
+  color: var(--warning);
+}
+
+.toolbar {
+  position: relative;
+  z-index: 2;
+  margin-top: -46px;
+  padding-bottom: var(--space-3);
+}
+
+.toolbar__search,
+.toolbar__btn,
+.direction-card,
+.feature-card,
+.agenda-item,
+.create-entry,
+.mini-stat,
+.control-row,
+.disclosure,
+.map-infocard {
+  backdrop-filter: var(--surface-blur);
+}
+
+.toolbar__search,
+.toolbar__btn {
+  height: 46px;
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  box-shadow: var(--shadow-sm);
+}
+
+.direction-rail {
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-3);
+}
+
+.direction-card {
+  width: 82px;
+  min-height: 82px;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  background: color-mix(in srgb, var(--bg-surface) 86%, transparent);
+  box-shadow: var(--shadow-sm);
+}
+
+.direction-card.is-active {
+  color: var(--accent-strong);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent), var(--shadow-sm);
+}
+
+.direction-card__glyph {
+  border-radius: 50%;
+  background: var(--accent-softer);
+  color: var(--accent-strong);
+}
+
+.direction-card__label {
+  font-size: var(--fs-meta);
+}
+
+.direction-card__hint {
+  display: none;
+}
+
+.section__title {
+  color: var(--text-primary);
+}
+
+.section__more {
+  color: var(--accent-strong);
+}
+
+.feature-card {
+  flex-basis: 72%;
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  box-shadow: var(--shadow-md);
+}
+
+.feature-card__body {
+  background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+}
+
+.place-row {
+  background: color-mix(in srgb, var(--bg-surface) 58%, transparent);
+}
+
+.place-row__glyph,
+.agenda-date,
+.profile-avatar,
+.control-row__glyph {
+  background: var(--accent-softer);
+  color: var(--accent-strong);
+}
+
+.agenda-item {
+  background:
+    linear-gradient(90deg, var(--accent-softer), transparent 38%),
+    color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  box-shadow: var(--shadow-sm);
+}
+
+.agenda-date {
+  border: 1px solid var(--border);
+}
+
+.create-entry {
+  margin-top: var(--space-3);
+  background:
+    linear-gradient(120deg, var(--accent-softer), transparent 56%),
+    color-mix(in srgb, var(--bg-surface) 90%, transparent);
+}
+
+.detail-hero .venue-cover {
+  min-height: 236px;
+}
+
+.detail-hero__title {
+  color: #fff9ed;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+.detail-hero__tagline {
+  color: rgba(255, 249, 237, 0.86);
+}
+
+.stat-strip {
+  background: color-mix(in srgb, var(--bg-surface) 72%, transparent);
+  backdrop-filter: var(--surface-blur);
+}
+
+.disclosure__summary {
+  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+}
+
+.profile-head {
+  min-height: 164px;
+  position: relative;
+  overflow: hidden;
+  background: var(--hero-sky);
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 78% 22%, var(--scene-glow), transparent 25%),
+    linear-gradient(180deg, transparent 48%, var(--scene-ridge-near));
+  opacity: 0.72;
+}
+
+.profile-head > * {
+  position: relative;
+  z-index: 1;
+}
+
+.stat-row {
+  position: relative;
+  z-index: 2;
+}
+
+.mini-stat {
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  box-shadow: var(--shadow-sm);
+}
+
+.chat-boundary {
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.venue-cover {
+  background: var(--slot-fill);
+}
+
+.venue-art {
+  background:
+    radial-gradient(circle at 78% 18%, var(--scene-glow), transparent 22%),
+    linear-gradient(180deg, var(--bg-base-2) 0%, var(--cover-art-night) 100%);
+}
+
+.venue-art__ridge {
+  background:
+    linear-gradient(160deg, transparent 0 38%, var(--scene-ridge-far) 39% 44%, transparent 45%),
+    linear-gradient(205deg, transparent 0 49%, var(--scene-ridge-near) 50% 58%, transparent 59%);
+}
+
+.venue-art__water {
+  border-top-color: var(--scene-river);
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--scene-river) 34%, transparent);
+}
+
+.venue-art__window {
+  background: color-mix(in srgb, var(--cover-art-window) 24%, transparent);
+  border-color: color-mix(in srgb, var(--cover-art-window) 34%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--cover-art-window) 18%, transparent);
+}
+
+.venue-art__street {
+  background: rgba(0, 0, 0, 0.16);
+  border-top-color: var(--border);
+}
+
+.venue-art__object--main,
+.venue-art__object--minor {
+  background: color-mix(in srgb, var(--bg-surface) 58%, transparent);
+  border-color: var(--border);
+}
+
+:root[data-theme="day"] .venue-art__street {
+  background: rgba(112, 97, 75, 0.1);
+}
+
+:root[data-theme="day"] .feature-card,
+:root[data-theme="day"] .agenda-item,
+:root[data-theme="day"] .toolbar__search,
+:root[data-theme="day"] .toolbar__btn,
+:root[data-theme="day"] .direction-card,
+:root[data-theme="day"] .create-entry,
+:root[data-theme="day"] .mini-stat {
+  box-shadow: 0 10px 26px rgba(92, 69, 42, 0.12);
+}
+
+@media (max-width: 380px) {
+  .discover-hero {
+    min-height: 286px;
+    padding-bottom: 64px;
+  }
+  .discover-hero__content {
+    padding-top: 42px;
+  }
+  .discover-hero__title {
+    font-size: 27px;
+  }
+  .toolbar {
+    margin-top: -40px;
+  }
+  .direction-card {
+    width: 76px;
+  }
+  .feature-card {
+    flex-basis: 82%;
+  }
+}

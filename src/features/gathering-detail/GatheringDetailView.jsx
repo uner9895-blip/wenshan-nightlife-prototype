@@ -8,6 +8,7 @@ import Icon from "../../components/Icon";
 import Badge, { ApplicationStatusBadge } from "../../components/Badge";
 import Modal from "../../components/Modal";
 import EmptyState from "../../components/EmptyState";
+import { useAppearance } from "../../state/AppearanceContext";
 
 const cleanName = (n) => n.replace(/\s*\(演示门店\)\s*/, "");
 
@@ -15,6 +16,7 @@ export default function GatheringDetailView() {
   const { route, back, navigate } = useRouter();
   const { getGatheringById, loading } = useData();
   const { getMyApplication, apply } = useSocial();
+  const { theme } = useAppearance();
 
   const [modalOpen, setModalOpen] = useState(getQueryParam("modal") === "apply");
   const [reason, setReason] = useState("");
@@ -50,7 +52,7 @@ export default function GatheringDetailView() {
 
   return (
     <div>
-      <ScreenHeader title="确认行程" onBack={back} />
+      <ScreenHeader title={theme === "day" ? "确认今日安排" : "确认今晚出发"} onBack={back} />
 
       {/* 行程头：做什么 */}
       <div style={{ padding: "var(--space-4) var(--space-4) 0" }}>

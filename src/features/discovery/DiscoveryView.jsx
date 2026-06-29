@@ -10,6 +10,8 @@ import ErrorState from "../../components/ErrorState";
 import EmptyState from "../../components/EmptyState";
 import VenueCover from "../../components/media/VenueCover";
 import { VENUE_GLYPH } from "../../components/media/venueVisuals";
+import SceneBackdrop from "../../components/SceneBackdrop";
+import { useAppearance } from "../../state/AppearanceContext";
 
 // 今晚方向：以“去做什么/什么氛围”为入口，而非数据库筛选 chip。
 const DIRECTIONS = [
@@ -26,6 +28,7 @@ const cleanName = (n) => n.replace(/\s*\(演示门店\)\s*/, "");
 export default function DiscoveryView() {
   const { stores, gatherings, loading, error, reload } = useData();
   const { navigate } = useRouter();
+  const { theme } = useAppearance();
   const [direction, setDirection] = useState(null);
   const [query, setQuery] = useState("");
   const [showFilters, setShowFilters] = useState(false);
@@ -69,40 +72,27 @@ export default function DiscoveryView() {
 
   const goStore = (id) => navigate("store-detail", { storeId: id });
   const goGathering = (id) => navigate("gathering-detail", { gatheringId: id });
+  const heroTitle = theme === "day" ? "今天去哪里坐坐？" : "今晚去哪里？";
+  const heroSubtitle = theme === "day" ? "看看今天适合去哪里放松。" : "找个地方坐坐，看看今晚有什么局。";
+  const heroEyebrow = theme === "day" ? "文山 · 晨山初醒" : "文山 · 月下夜航";
 
   return (
     <div>
       {/* Hero：入口句，而非普通标题 */}
       <div className="discover-hero">
+        <SceneBackdrop />
         <svg className="discover-hero__motif" viewBox="0 0 430 70" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0,60 Q50,30 100,52 T200,44 T300,56 T430,40 L430,70 L0,70 Z" fill="rgba(255,255,255,0.04)" />
         </svg>
-        <div className="discover-hero__eyebrow">文山 · 今晚</div>
-        <h1 className="discover-hero__title">今晚克哪点？</h1>
-        <p className="discover-hero__subtitle">挑个方向，看看今晚适合去哪、有什么局。</p>
+        <div className="discover-hero__content">
+          <div className="discover-hero__eyebrow">{heroEyebrow}</div>
+          <h1 className="discover-hero__title">{heroTitle}</h1>
+          <p className="discover-hero__subtitle">{heroSubtitle}</p>
+        </div>
         <button type="button" className="discover-hero__trust" onClick={() => setTrustOpen(true)}>
           <Icon name="info" size={12} strokeWidth={2.2} />
           原型演示 · 门店资料待核验
         </button>
-      </div>
-
-      {/* 今晚方向 */}
-      <div className="direction-rail">
-        {DIRECTIONS.map((d) => (
-          <button
-            key={d.key}
-            type="button"
-            data-testid={`direction-${d.key}`}
-            className={`direction-card ${direction === d.key ? "is-active" : ""}`}
-            onClick={() => setDirection(direction === d.key ? null : d.key)}
-          >
-            <span className="direction-card__glyph">
-              <Icon name={VENUE_GLYPH[d.key] || "location"} size={18} />
-            </span>
-            <span className="direction-card__label">{d.label}</span>
-            <span className="direction-card__hint">{d.hint}</span>
-          </button>
-        ))}
       </div>
 
       {/* 工具层：搜索与筛选下沉 */}
@@ -134,6 +124,25 @@ export default function DiscoveryView() {
           onChange={(value) => setDirection(value === "全部" ? null : value)}
         />
       )}
+
+      {/* 今晚方向 */}
+      <div className="direction-rail">
+        {DIRECTIONS.map((d) => (
+          <button
+            key={d.key}
+            type="button"
+            data-testid={`direction-${d.key}`}
+            className={`direction-card ${direction === d.key ? "is-active" : ""}`}
+            onClick={() => setDirection(direction === d.key ? null : d.key)}
+          >
+            <span className="direction-card__glyph">
+              <Icon name={VENUE_GLYPH[d.key] || "location"} size={18} />
+            </span>
+            <span className="direction-card__label">{d.label}</span>
+            <span className="direction-card__hint">{d.hint}</span>
+          </button>
+        ))}
+      </div>
 
       {loading ? (
         <LoadingState rows={4} />

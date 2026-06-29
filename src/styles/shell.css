@@ -13,8 +13,10 @@
   height: 100dvh;
   min-height: 0;
   flex: 1;
-  background-color: var(--bg-base);
+  background: var(--app-bg);
   overflow: hidden;
+  isolation: isolate;
+  transition: background var(--dur-theme) var(--ease);
 }
 
 @media (min-width: 600px) {
@@ -25,6 +27,8 @@
 
 /* ---- 顶部标题栏（仅五个主 Tab） ---- */
 .shell-header {
+  position: relative;
+  z-index: 2;
   flex: 0 0 auto;
   display: flex;
   align-items: center;
@@ -32,8 +36,9 @@
   gap: var(--space-3);
   height: calc(var(--header-height) + var(--safe-top));
   padding: var(--safe-top) var(--space-4) 0;
-  background: var(--bg-base);
+  background: color-mix(in srgb, var(--bg-base) 86%, transparent);
   border-bottom: 1px solid var(--border);
+  backdrop-filter: var(--surface-blur);
 }
 
 .shell-header__title {
@@ -52,6 +57,7 @@
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   position: relative;
+  z-index: 1;
 }
 
 .app-scroll::-webkit-scrollbar {
@@ -65,14 +71,18 @@
 
 /* ---- 底部导航 ---- */
 .app-nav {
+  position: relative;
+  z-index: 3;
   flex: 0 0 auto;
   display: flex;
   justify-content: space-around;
   align-items: stretch;
   height: calc(var(--nav-height) + var(--safe-bottom));
   padding-bottom: var(--safe-bottom);
-  background: var(--bg-base);
+  background: color-mix(in srgb, var(--bg-surface) 84%, transparent);
   border-top: 1px solid var(--border);
+  backdrop-filter: var(--surface-blur);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.14);
 }
 
 .nav-item {
@@ -89,11 +99,26 @@
   font-size: 10px;
   font-family: inherit;
   padding: 6px 2px;
-  transition: color var(--dur-fast) ease;
+  min-height: 44px;
+  position: relative;
+  transition:
+    color var(--dur-fast) ease,
+    transform var(--dur-fast) ease;
 }
 
 .nav-item.is-active {
   color: var(--accent);
+}
+
+.nav-item.is-active::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  width: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.78;
 }
 
 .nav-item__icon {
@@ -113,8 +138,9 @@
   gap: var(--space-2);
   height: calc(var(--header-height) + var(--safe-top));
   padding: var(--safe-top) var(--space-4) 0;
-  background: var(--bg-base);
+  background: color-mix(in srgb, var(--bg-base) 90%, transparent);
   border-bottom: 1px solid var(--border);
+  backdrop-filter: var(--surface-blur);
 }
 
 .screen-header__back {
@@ -157,6 +183,105 @@
   bottom: 0;
   z-index: 15;
   padding: var(--space-3) var(--space-4) calc(var(--space-3) + var(--safe-bottom));
-  background: var(--bg-base);
+  background: color-mix(in srgb, var(--bg-base) 90%, transparent);
   border-top: 1px solid var(--border);
+  backdrop-filter: var(--surface-blur);
+}
+
+/* ---- 全局晨昏氛围层：只做背景，不拦截点击 ---- */
+.scene-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--app-bg);
+  transition: background var(--dur-theme) var(--ease);
+}
+
+.scene-backdrop__glow,
+.scene-backdrop__orb,
+.scene-backdrop__mountains,
+.scene-backdrop__lights {
+  position: absolute;
+  pointer-events: none;
+}
+
+.scene-backdrop__glow {
+  inset: -10% -18% auto;
+  height: 46%;
+  background:
+    radial-gradient(circle at 72% 22%, var(--scene-glow), transparent 26%),
+    radial-gradient(circle at 14% 50%, var(--scene-glow-2), transparent 32%);
+  opacity: 0.78;
+  filter: blur(4px);
+}
+
+.scene-backdrop__orb {
+  top: 12%;
+  right: 18%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--scene-orb);
+  box-shadow: 0 0 34px color-mix(in srgb, var(--scene-orb) 48%, transparent);
+  opacity: 0.86;
+}
+
+:root[data-theme="night"] .scene-backdrop__orb::after {
+  content: "";
+  position: absolute;
+  inset: 6px 0 0 8px;
+  border-radius: 50%;
+  background: #0f1420;
+  opacity: 0.32;
+}
+
+.scene-backdrop__mountains {
+  left: -1px;
+  right: -1px;
+  bottom: 0;
+  width: calc(100% + 2px);
+  height: 42%;
+}
+
+.scene-backdrop__ridge--far {
+  fill: var(--scene-ridge-far);
+}
+
+.scene-backdrop__ridge--near {
+  fill: var(--scene-ridge-near);
+}
+
+.scene-backdrop__river {
+  fill: none;
+  stroke: var(--scene-river);
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+
+.scene-backdrop__lights {
+  left: 8%;
+  right: 6%;
+  bottom: 16%;
+  height: 60px;
+  opacity: 0.5;
+  background:
+    radial-gradient(circle at 8% 50%, var(--scene-light) 0 2px, transparent 3px),
+    radial-gradient(circle at 20% 40%, var(--scene-light) 0 1px, transparent 2px),
+    radial-gradient(circle at 36% 66%, var(--scene-light) 0 2px, transparent 3px),
+    radial-gradient(circle at 54% 28%, var(--scene-light) 0 1px, transparent 2px),
+    radial-gradient(circle at 70% 54%, var(--scene-light) 0 2px, transparent 3px),
+    radial-gradient(circle at 84% 36%, var(--scene-light) 0 1px, transparent 2px);
+}
+
+@media (max-width: 380px) {
+  .scene-backdrop__orb {
+    width: 34px;
+    height: 34px;
+    right: 12%;
+  }
+  .scene-backdrop__lights {
+    opacity: 0.34;
+  }
 }

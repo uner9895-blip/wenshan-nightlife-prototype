@@ -3,6 +3,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { SessionProvider } from "./state/SessionContext";
 import { DataProvider } from "./state/DataContext";
 import { SocialProvider } from "./state/SocialContext";
+import { AppearanceProvider } from "./state/AppearanceContext";
 import { RouterProvider } from "./app/router/RouterProvider";
 import AppShell from "./app/shell/AppShell";
 import RouteOutlet from "./app/RouteOutlet";
@@ -35,21 +36,23 @@ export default function App() {
   return (
     <ErrorBoundary>
       <SessionProvider>
-        <DataProvider>
-          <SocialProvider>
-            <RouterProvider initialRoute={initialRoute}>
-              <div
-                className={`app-frame ${screenshot ? "screenshot-mode" : ""}`}
-                data-testid="prototype-ready"
-              >
-                <AppShell>
-                  <RouteOutlet />
-                </AppShell>
-              </div>
-              {showDebugConsole && <DemoConsole />}
-            </RouterProvider>
-          </SocialProvider>
-        </DataProvider>
+        <AppearanceProvider>
+          <DataProvider>
+            <SocialProvider>
+              <RouterProvider initialRoute={initialRoute}>
+                <div
+                  className={`app-frame ${screenshot ? "screenshot-mode" : ""}`}
+                  data-testid="prototype-ready"
+                >
+                  <AppShell>
+                    <RouteOutlet />
+                  </AppShell>
+                </div>
+                {showDebugConsole && <DemoConsole />}
+              </RouterProvider>
+            </SocialProvider>
+          </DataProvider>
+        </AppearanceProvider>
       </SessionProvider>
     </ErrorBoundary>
   );

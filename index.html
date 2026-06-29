@@ -1,10 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN" data-theme="night" data-theme-preference="auto">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>文山夜生活导航与安全社交 App - 原型演示</title>
+    <script>
+      (function () {
+        var allowed = { auto: true, day: true, night: true };
+        var params = new URLSearchParams(window.location.search);
+        var override = params.get("theme");
+        var stored = null;
+        try {
+          stored = window.localStorage.getItem("wenshan02:appearancePreference");
+        } catch (err) {
+          stored = null;
+        }
+        var preference = allowed[override] ? override : allowed[stored] ? stored : "auto";
+        var now = new Date();
+        var minutes = now.getHours() * 60 + now.getMinutes();
+        var clockTheme = minutes >= 360 && minutes <= 1109 ? "day" : "night";
+        var theme = preference === "auto" ? clockTheme : preference;
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.themePreference = preference;
+        document.documentElement.style.colorScheme = theme === "day" ? "light" : "dark";
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
