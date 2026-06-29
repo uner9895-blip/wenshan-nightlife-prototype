@@ -1,0 +1,162 @@
+/* ==========================================================================
+   移动端 App Shell：稳定三段式 flex 列（不靠绝对定位撑高）
+   header（可选） / 滚动内容区 / 底部导航（可选）
+   ========================================================================== */
+
+.app-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* 关键：dvh 优先 + vh 回退 + flex:1 撑满 frame，避免移动端高度塌陷黑屏 */
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  flex: 1;
+  background-color: var(--bg-base);
+  overflow: hidden;
+}
+
+@media (min-width: 600px) {
+  .app-shell {
+    height: 100%;
+  }
+}
+
+/* ---- 顶部标题栏（仅五个主 Tab） ---- */
+.shell-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: calc(var(--header-height) + var(--safe-top));
+  padding: var(--safe-top) var(--space-4) 0;
+  background: var(--bg-base);
+  border-bottom: 1px solid var(--border);
+}
+
+.shell-header__title {
+  font-size: var(--fs-subheading);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--text-primary);
+}
+
+/* ---- 滚动内容区：唯一滚动容器 ---- */
+.app-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+}
+
+.app-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* 底部导航是 flex 兄弟节点，不会绝对覆盖内容；这里仅给内容收尾留白。 */
+.app-scroll--with-nav {
+  padding-bottom: var(--space-6);
+}
+
+/* ---- 底部导航 ---- */
+.app-nav {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  height: calc(var(--nav-height) + var(--safe-bottom));
+  padding-bottom: var(--safe-bottom);
+  background: var(--bg-base);
+  border-top: 1px solid var(--border);
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-family: inherit;
+  padding: 6px 2px;
+  transition: color var(--dur-fast) ease;
+}
+
+.nav-item.is-active {
+  color: var(--accent);
+}
+
+.nav-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- 详情页返回型顶部栏（页面内 sticky，不绝对定位） ---- */
+.screen-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: calc(var(--header-height) + var(--safe-top));
+  padding: var(--safe-top) var(--space-4) 0;
+  background: var(--bg-base);
+  border-bottom: 1px solid var(--border);
+}
+
+.screen-header__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-size: var(--fs-body);
+  font-family: inherit;
+  padding: 6px 0;
+}
+
+.screen-header__title {
+  flex: 1;
+  text-align: center;
+  font-size: var(--fs-subheading);
+  font-weight: 600;
+  color: var(--text-primary);
+  max-width: 60%;
+  margin: 0 auto;
+}
+
+.screen-header__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+/* 底部固定操作条（详情页/聊天输入）——位于滚动区内 sticky 底部 */
+.screen-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  padding: var(--space-3) var(--space-4) calc(var(--space-3) + var(--safe-bottom));
+  background: var(--bg-base);
+  border-top: 1px solid var(--border);
+}

@@ -1,0 +1,85 @@
+/* ==========================================================================
+   基础重置与应用容器
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #060709;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  min-height: 100vh;
+  /* 动态视口高度兜底：优先 dvh，回退 vh */
+  min-height: 100dvh;
+}
+
+/* 手机端铺满；桌面端居中为 430px 模拟框 */
+.app-frame {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 600px) {
+  #root {
+    align-items: center;
+    padding: 20px 0;
+  }
+  .app-frame {
+    width: var(--shell-max-width);
+    height: 90vh;
+    max-height: 932px;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+  }
+}
+
+/* 长文本防溢出工具类 */
+.ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 截图模式：固定 430x932，去掉桌面边框 */
+body.screenshot-body {
+  background: #000;
+}
+
+.app-frame.screenshot-mode {
+  width: 430px;
+  height: 932px;
+  max-height: 932px;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}

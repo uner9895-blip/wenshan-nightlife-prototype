@@ -1,0 +1,99 @@
+/* ==========================================================================
+   文山夜生活 App 0.2 — Design Token
+   说明：克制、稳定、中性的暗色结构 token。
+   不在此阶段固化任何最终美术风格（紫粉渐变 / 青绿霓虹 / 赛博网格 / 夜店海报感）。
+   后续 Codex 美术只需覆盖这些 token 即可换肤。
+   ========================================================================== */
+
+:root {
+  /* ---- 背景层级（中性暗色，非蓝黑霓虹底） ---- */
+  --bg-base: #0E1014;          /* 应用最底层 */
+  --bg-surface: #16191F;       /* 卡片 / 面板 */
+  --bg-surface-2: #1C2027;     /* 输入框 / 次级面板 */
+  --bg-overlay: rgba(8, 10, 13, 0.72); /* 模态遮罩 */
+
+  /* ---- 边框与分隔 ---- */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-focus: rgba(216, 69, 106, 0.45);
+
+  /* ---- 文本 ---- */
+  --text-primary: #F2F4F7;
+  --text-secondary: #B6BDC8;
+  --text-muted: #7C8696;
+
+  /* ---- 语义色（单点使用，不做大面积发光） ---- */
+  --accent: #D8456A;           /* 主行动 / 收藏激活（实色，无 glow） */
+  --accent-hover: #C23A5C;
+  --accent-soft: rgba(216, 69, 106, 0.12);
+  --info: #4A93A6;             /* 次级强调 / 地图点位（克制，非霓虹） */
+  --info-soft: rgba(74, 147, 166, 0.12);
+  --success: #2FB875;          /* 安全 / 通过 */
+  --success-soft: rgba(47, 184, 117, 0.10);
+  --warning: #E0A23C;          /* 待核验 / 中性提醒 / pending */
+  --warning-soft: rgba(224, 162, 60, 0.10);
+  --danger: #E5484D;           /* 风险 / 拉黑 / 退出 */
+  --danger-soft: rgba(229, 72, 77, 0.12);
+
+  /* ---- 间距（4px 步进栅格） ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* ---- 圆角 ---- */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* ---- 字号层级 ---- */
+  --fs-title: 20px;            /* 页面大标题 */
+  --fs-heading: 16px;          /* 模块标题 */
+  --fs-subheading: 15px;
+  --fs-body: 13px;             /* 常规正文 */
+  --fs-meta: 11px;             /* 辅助 / 元数据 */
+  --fs-micro: 9px;             /* 微型标签 */
+
+  /* ---- 字体 ---- */
+  --font-sans: "Inter", "Outfit", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Microsoft YaHei", sans-serif;
+
+  /* ---- 阴影（柔和，无彩色光晕） ---- */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+  /* ---- 动效 ---- */
+  --dur-fast: 0.15s;
+  --dur: 0.22s;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---- 壳层尺寸 ---- */
+  --header-height: 52px;
+  --nav-height: 58px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --shell-max-width: 430px;
+
+  /* ---- 夜航城市手册：氛围与构图 token ---- */
+  /* 顶部夜空渐隐：极克制的纵向暗色过渡，非紫粉、非霓虹，仅用于 hero 承托 */
+  --hero-sky: linear-gradient(180deg, #181C25 0%, #12151B 58%, var(--bg-base) 100%);
+  /* 封面文字可读性遮罩（scrim） */
+  --cover-scrim: linear-gradient(180deg, rgba(8,10,13,0) 30%, rgba(8,10,13,0.78) 100%);
+  /* 资源槽位占位底（中性，非假渐变封面） */
+  --slot-fill: #1A1E26;
+  --slot-line: rgba(255, 255, 255, 0.06);
+  /* 封面/资源槽位标准比例 */
+  --cover-ratio: 3 / 2;
+  --cover-ratio-wide: 16 / 9;
+  /* 地图地基色（克制街区/水系，非赛博网格） */
+  --map-ground: #10141B;
+  --map-block: #171C25;
+  --map-road: rgba(255, 255, 255, 0.05);
+  --map-water: rgba(74, 147, 166, 0.16);
+  --map-ridge: rgba(255, 255, 255, 0.05);
+}
